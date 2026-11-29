@@ -44,10 +44,10 @@ main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
 .note{font-size:13px;color:var(--mu)}
 .err{color:#d6336c;font-weight:600}
 .pulse{animation:p 1.1s infinite}@keyframes p{50%{opacity:.4}}
-.hide{display:none}.inp{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx)}.del{float:right;border:0;background:none;color:#d6336c;cursor:pointer;font:inherit;font-size:13px}.pv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.pv select{padding:4px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.hide{display:none}.tab{font-size:14px;padding:12px 4px}.inp{margin:4px 0;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--bg);color:var(--tx)}.del{float:right;border:0;background:none;color:#d6336c;cursor:pointer;font:inherit;font-size:13px}.pv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}.pv select{padding:4px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
 </style></head><body>
 <div class="hero"><div class="in"><h1>📐 SEE Maths Hub</h1><p>Compulsory Mathematics · Student questions bank &amp; AI question maker</p></div></div>
-<div class="tabs"><button class="tab on" id="t1">🎓 Students’ Section</button><button class="tab" id="t2">✨ AI Section</button><button class="tab" id="t3">📤 Upload</button></div>
+<div class="tabs"><button class="tab on" id="t1">🎓 Students’ Section</button><button class="tab" id="t2">✨ AI Section</button><button class="tab" id="t3">📝 Request</button><button class="tab" id="t4">🔐 Admin</button></div>
 <main>
 <section id="s1">
  <div class="grid" id="grid"></div>
@@ -59,10 +59,11 @@ main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
 <section id="s2" class="hide">
  <div class="panel">
   <h2 style="margin:0 0 4px">✨ AI Question Maker</h2>
-  <p class="note" style="margin:0">Pick a question number. The AI studies the students’ model questions for it and writes brand-new similar ones.</p>
+  <p class="note" style="margin:0">Pick a module (question number). The AI studies the students’ questions for that module, can also look at other sources on the internet, and writes brand-new questions on the same topic.</p>
   <label>Question number</label><div class="row" id="aiNums"></div>
   <label>Difficulty</label><div class="row" id="aiDiff"></div>
   <label>How many new questions?</label><div class="row" id="aiCnt"></div>
+  <label>Look at other sources on the internet too?</label><div class="row" id="aiWeb"></div>
   <p><button class="btn pri" id="go">✨ Generate questions</button></p>
   <p class="note" id="aiNote"></p>
  </div>
@@ -72,21 +73,50 @@ main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
 </section>
 <section id="s3" class="hide">
  <div class="panel">
-  <h2 style="margin:0 0 4px">📤 Upload questions (teacher)</h2>
-  <p class="note" style="margin:0">Upload a PDF or DOCX. The AI reads it, finds each question, sorts it under the right question number, and adds it to the Students’ Section.</p>
-  <label>Admin password</label><input type="password" id="pw" class="inp" placeholder="Your ADMIN_PASSWORD">
-  <label>Name of this set (shown on the cards)</label><input type="text" id="lab" class="inp" placeholder="e.g. Set 6 – Pre-Board 2083">
-  <label>File (PDF or DOCX)</label><input type="file" id="file" accept=".pdf,.docx">
-  <p><button class="btn pri" id="rd">📖 Read with AI</button></p>
-  <p class="note" id="upNote"></p>
+  <h2 style="margin:0 0 4px">📝 Request to add your questions</h2>
+  <p class="note" style="margin:0">Send your own question to be added to the Students’ Section. The admin will check it first and then accept or reject it.</p>
+  <label>Your name (optional)</label><input type="text" id="rqName" class="inp" maxlength="60">
+  <label>Which question number does it belong to?</label><div id="rqSel"></div>
+  <label>Your question (put each part, a) b) c), on a new line)</label><textarea id="rqText" class="inp" rows="6" placeholder="e.g.&#10;1. In a survey of 100 students…&#10;a. Write…&#10;b. Find…"></textarea>
+  <label>Answer (optional)</label><textarea id="rqAns" class="inp" rows="2"></textarea>
+  <label>📎 Or upload a whole file (PDF up to 6 MB, or DOCX). The AI reads it and sorts every question under the right question number by itself</label><input type="file" id="rqFile" accept=".pdf,.docx">
+  <p><button class="btn pri" id="rqGo">📨 Send request</button></p>
+  <p class="note" id="rqNote"></p>
  </div>
- <div id="pend"></div>
+</section>
+<section id="s4" class="hide">
+ <div class="panel" id="login">
+  <h2 style="margin:0 0 4px">🔐 Admin</h2>
+  <div id="loginBox"><label>Admin password</label><input type="password" id="pw" class="inp" placeholder="Your admin password">
+   <p><button class="btn pri" id="lg">Login</button></p></div>
+  <div id="setupBox" class="hide"><p class="note">No admin password has been set yet. Create one now (at least 6 characters).</p>
+   <label>New password</label><input type="password" id="np1" class="inp"><label>Repeat the password</label><input type="password" id="np2" class="inp">
+   <p><button class="btn pri" id="sp">Create password &amp; login</button></p></div>
+  <p class="note" id="lgNote"></p>
+ </div>
+ <div id="adm" class="hide">
+  <div class="panel"><div class="bar"><h2 style="margin:0">🔑 Password</h2><span class="sp"></span><button class="chip" id="lo">Log out</button></div>
+   <label>New password (at least 6 characters)</label><input type="password" id="cp1" class="inp"><label>Repeat the new password</label><input type="password" id="cp2" class="inp">
+   <p><button class="btn" id="cp">Change password</button></p><p class="note" id="cpNote"></p></div>
+  <div class="panel"><div class="bar"><h2 style="margin:0">📬 Requests</h2><span class="sp"></span><button class="chip" id="rfr">🔄 Refresh</button></div><div id="reqs"></div></div>
+  <div class="panel">
+   <h2 style="margin:0 0 4px">📤 Upload a PDF or DOCX (AI reads it)</h2>
+   <label>Name of this set (shown on the cards)</label><input type="text" id="lab" class="inp" placeholder="e.g. Set 6 – Pre-Board 2083">
+   <label>File (PDF or DOCX)</label><input type="file" id="file" accept=".pdf,.docx">
+   <p><button class="btn pri" id="rd">📖 Read with AI</button></p><p class="note" id="upNote"></p><div id="pend"></div>
+  </div>
+  <div class="panel">
+   <h2 style="margin:0 0 4px">➕ Add a question yourself</h2>
+   <label>Name of this set</label><input type="text" id="mlab" class="inp" placeholder="e.g. Teacher’s set">
+   <div id="man"></div><p><button class="btn pri" id="madd">➕ Add to Students’ Section</button></p><p class="note" id="mNote"></p>
+  </div>
+ </div>
 </section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <script>
 // ===== PUT YOUR CLOUDFLARE WORKER URL HERE (never put the Gemini key in this file) =====
-const WORKER_URL="https://see-maths-worker.pandusujan123.workers.dev";
+const WORKER_URL="PASTE_YOUR_WORKER_URL_HERE";
 const Q=[
 [[1,["1. In a survey conducted among 240 students of Grade 10 in a secondary school, 165 students like Mathematics and 115 students like Science. Meanwhile, 20 students do not like either of these two subjects. [1+1+3+1=6]","a. If M and S denote the sets of students who like Mathematics and Science respectively, write the cardinality notation for the set of students who do not like either of the two subjects. [1]","b. Present the given information in a clean Venn diagram. [1]","c. Find the number of students who like only one of the two subjects. [3]","d. Compare the number of students who like at least one subject with the number of students who like at most one subject. [1]"]],
 [2,["1. A school staff planned a picnic. Among them, 45 suggested Godawari and 50 suggested Dhulikhel. Twenty-four suggested places other than these two, and 15 agreed to both places. If G and D denote the sets of staff who suggested Godawari and Dhulikhel respectively, answer the following:","(a) Write the relation between n(G ∪ D), n(G), n(D) and n(G ∩ D).","(b) How many staff members were there in the school? Calculate by drawing a Venn diagram.","(c) How many staff members were interested in only one place?","(d) By what percent was the number of staff selecting Godawari less than the number selecting Dhulikhel?"],"n(G ∪ D) = n(G) + n(D) − n(G ∩ D); (b) 104 staff; (c) 65 staff; (d) 10%."],
@@ -173,11 +203,11 @@ const Q=[
 
 const TOP=["Sets & Venn Diagrams","Compound Interest","Population & Depreciation","Currency Exchange","Pyramid & Cone","Solid Shapes","Room, Wall & Tank","Sequence & Series","Quadratic Equations","Algebra & Exponents","Area of Triangles & Parallelograms","Circle","Construction","Heights & Distances","Statistics","Probability"];
 const COL=["#6d4aff","#ff5c8a","#12a5a0","#f08c00","#3b82f6","#e64980","#7c3aed","#0ca678","#f76707","#4263eb","#d6336c","#1098ad","#9c36b5","#2f9e44","#e8590c","#364fc7"];
-let ADMIN='',pending=[],cur=1,flt=0,aiQ=1,aiD="Same as exam",aiC=2;
+let ADMIN='',pending=[],cur=1,flt=0,aiQ=1,aiD="Same as exam",aiC=2,aiW=true,SRC=[];
 const $=id=>document.getElementById(id);
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function show(n){[1,2,3].forEach(i=>{$('s'+i).classList.toggle('hide',n!==i);$('t'+i).classList.toggle('on',n===i)})}
-$('t1').onclick=()=>show(1);$('t2').onclick=()=>show(2);$('t3').onclick=()=>show(3);
+function show(n){[1,2,3,4].forEach(i=>{$('s'+i).classList.toggle('hide',n!==i);$('t'+i).classList.toggle('on',n===i)})}
+[1,2,3,4].forEach(i=>$('t'+i).onclick=()=>show(i));
 const grid=$('grid');
 for(let i=1;i<=16;i++){const t=el('button','tile');t.style.setProperty('--c',COL[i-1]);t.append(el('b','',i),el('span','',TOP[i-1]));t.onclick=()=>go(i);grid.append(t)}
 function line(l){
@@ -214,69 +244,141 @@ pick($('aiDiff'),["Easier","Same as exam","Harder"],()=>aiD,v=>aiD=v);
 pick($('aiCnt'),[1,2,3],()=>aiC,v=>aiC=v);
 function txt(l){return typeof l==='object'?l.h.join(' | ')+'\n'+l.r.join(' | '):l}
 function examples(){return Q[aiQ-1].map(s=>'EXAMPLE (Set '+s[0]+'):\n'+s[1].map(txt).join('\n')+(s[2]?'\nANSWER: '+s[2]:'')).join('\n\n')}
-function parseJSON(t){t=String(t||'').replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'').trim();return JSON.parse(t)}
+function parseJSON(t){const bad={message:'The AI reply could not be read. Please try again.'};t=String(t||'').replace(/```(?:json)?/gi,'').trim();const i=t.search(/[\[{]/),k=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));if(i<0||k<i)throw bad;try{return JSON.parse(t.slice(i,k+1))}catch(e){throw bad}}
 const hasURL=()=>WORKER_URL&&!WORKER_URL.includes('PASTE');
-async function callAI(body,pw){
+async function api(path,opt,pw){
  if(!hasURL())throw {code:'nourl'};
  const h={'Content-Type':'application/json'};if(pw)h['x-admin-password']=pw;
- const r=await fetch(WORKER_URL+'/ai',{method:'POST',headers:h,body:JSON.stringify(body)});
+ const r=await fetch(WORKER_URL+path,{...(opt||{}),headers:h});
  const j=await r.json().catch(()=>({}));
  if(!r.ok)throw {code:r.status===401?'auth':'http',message:j.error||('Error '+r.status)};
- return parseJSON(j.text);
-}
+ return j}
+async function callAI(body,pw){const j=await api('/ai',{method:'POST',body:JSON.stringify(body)},pw);SRC=j.sources||[];return parseJSON(j.text)}
 function errMsg(e){return e&&e.code==='nourl'?'Set WORKER_URL at the top of the script first.':e&&e.code==='auth'?'Wrong admin password.':(e&&e.message)?e.message:'Something went wrong. Please try again.'}
+pick($('aiWeb'),["🌐 On","Off"],()=>aiW?"🌐 On":"Off",v=>aiW=v!=="Off");
 $('go').onclick=async()=>{
- const note=$('aiNote'),btn=$('go');note.className='note';note.textContent='';
- btn.disabled=true;note.className='note pulse';note.textContent='✨ The AI is writing your questions…';
- const prompt='You are an expert question setter for Nepal SEE Grade 10 Compulsory Mathematics. Below are student-submitted model questions for Question No. '+aiQ+' ('+TOP[aiQ-1]+').\n\n'+examples()+'\n\nWrite '+aiC+' NEW questions of the same type, with different numbers and different real-life contexts, in the same style, with sub-parts (a), (b), (c)… and marks in square brackets like the examples. Difficulty: '+aiD+'. Keep to the SEE curriculum. Check every calculation carefully. If a figure would be needed, describe it in words instead. Return ONLY a JSON array of '+aiC+' objects, each {"question": "statement then each part on its own line, separated by \\n", "answer": "short final answers and key working per part"}. No markdown fences.';
+ const note=$('aiNote'),btn=$('go');
+ btn.disabled=true;note.className='note pulse';note.textContent=aiW?'✨ The AI is reading the models and searching the internet…':'✨ The AI is writing your questions…';
+ const prompt='You are a senior question setter for Nepal SEE Grade 10 Compulsory Mathematics (CDC curriculum). The module (topic) is Question No. '+aiQ+': '+TOP[aiQ-1]+'. Below are student-submitted questions from this module.\n\n'+examples()+'\n\nTASK: write '+aiC+' NEW original questions on the SAME module. You do not need to copy the exact structure of the examples; match their topic, SEE exam style and level. You may use other types of questions and sub-topics that appear in this module in other SEE papers, model questions and CDC textbooks.'+(aiW?' Use Google Search to look at other SEE Compulsory Mathematics questions, past papers and textbooks for this module for ideas, then write original questions; never copy text from a source.':'')+'\nRULES: use a Nepali setting where natural (Rs., ward, municipality, school); give sub-parts (a), (b), (c)… with marks in square brackets like the examples; difficulty: '+aiD+' compared with the examples; use numbers that give clean answers within the SEE syllabus; never ask for a figure, describe it in words if needed. Solve every question yourself and re-check each calculation so the answer matches the question.\nReturn ONLY a JSON array of '+aiC+' objects, each {"question": "the statement, then each part on its own line, separated by \\n", "answer": "final answer for each part with the key working"}. No markdown fences.';
  try{
-  const r=await callAI({prompt});
+  const r=await callAI({prompt,search:aiW});
   const arr=Array.isArray(r)?r:(r&&r.questions)||[];
   const o=$('aiOut');o.textContent='';
   arr.forEach((x,i)=>{const d=el('div','set');d.style.setProperty('--c',COL[aiQ-1]);d.append(el('span','tag','AI · Q'+aiQ+' · New '+(i+1)));
    String(x.question||'').split('\n').forEach(t=>{if(t.trim())d.append(el('p','',t))});
    if(x.answer)d.append(el('div','ablock','Answer: '+String(x.answer)));o.append(d)});
+  const ok=SRC.filter(x=>String(x.uri).startsWith('https://'));
+  if(ok.length){const p=el('p','note','🌐 Sources the AI looked at: ');ok.forEach((x,i)=>{const a=el('a','',x.title||x.uri);a.href=x.uri;a.target='_blank';a.rel='noopener noreferrer';if(i)p.append(' · ');p.append(a)});o.append(p)}
   $('aiTtl').classList.remove('hide');$('tg2').classList.remove('hide');
   note.className='note';note.textContent=arr.length?'Done! Press “Show answers” to check. Generate again for fresh questions.':'The AI returned nothing. Please try again.';
  }catch(e){note.className='note err';note.textContent=errMsg(e)}
  btn.disabled=false};
-/* Students' extra questions saved on the Worker */
-function mergeExtra(list){Q.forEach((a,i)=>{Q[i]=a.filter(s=>!s.x)});list.forEach(e=>{const s=[e.label,e.lines,e.answer];s.x=e.id;Q[e.q-1].push(s)});render()}
-async function loadExtra(){if(!hasURL())return;try{const r=await fetch(WORKER_URL+'/questions');if(r.ok)mergeExtra(await r.json())}catch(e){}}
-async function delExtra(id){if(!confirm('Delete this question set?'))return;try{const r=await fetch(WORKER_URL+'/questions',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':ADMIN},body:JSON.stringify({action:'remove',id})});if(r.ok)mergeExtra(await r.json())}catch(e){}}
-/* Upload + AI reading */
+/* saved questions */
+function mergeExtra(list){Q.forEach((a,i)=>{Q[i]=a.filter(s=>!s.x)});(list||[]).forEach(e=>{const s=[e.label,e.lines,e.answer];s.x=e.id;Q[e.q-1].push(s)});render()}
+async function loadExtra(){if(!hasURL())return;try{mergeExtra(await api('/questions'))}catch(e){}}
+async function delExtra(id){if(!confirm('Delete this question set?'))return;try{mergeExtra(await api('/questions',{method:'POST',body:JSON.stringify({action:'remove',id})},ADMIN))}catch(e){alert(errMsg(e))}}
+/* helpers */
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+const splitLines=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+const clampQ=n=>Math.min(16,Math.max(1,parseInt(n)||1));
+function qSelect(val,onchg){const sel=el('select');for(let i=1;i<=16;i++){const o=el('option','',i+' · '+TOP[i-1]);o.value=i;if(i===val)o.selected=true;sel.append(o)}sel.onchange=()=>onchg(+sel.value);return sel}
+async function readFile(f){const ext=f.name.toLowerCase().split('.').pop();
+ if(ext==='pdf')return {kind:'pdf',name:f.name,data:await b64(f)};
+ if(ext==='docx'){if(!window.mammoth)throw {message:'The DOCX reader did not load. Save the file as PDF and use that.'};const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});return {kind:'text',name:f.name,data:r.value.slice(0,100000)}}
+ throw {message:'Please choose a PDF or DOCX file.'}}
+/* Request form (public) */
+let rq=1;$('rqSel').append(qSelect(1,v=>rq=v));
+$('rqGo').onclick=async()=>{
+ const note=$('rqNote'),lines=splitLines($('rqText').value),f=$('rqFile').files[0];
+ if(!lines.length&&!f){note.className='note err';note.textContent='Type your question or attach a file.';return}
+ note.className='note pulse';note.textContent=$('rqFile').files[0]?'Uploading… the AI is reading and sorting your file. This can take up to a minute.':'Sending…';
+ try{
+  const body={name:$('rqName').value.trim(),q:rq,lines,answer:$('rqAns').value.trim()};
+  if(f){if(f.size>6e6)throw {message:'The file must be under 6 MB.'};const r=await readFile(f);body.fileKind=r.kind;body.fileData=r.data;body.fileName=r.name}
+  const j=await api('/requests',{method:'POST',body:JSON.stringify(body)});
+  ['rqText','rqAns'].forEach(i=>$(i).value='');$('rqFile').value='';
+  note.className='note';note.textContent='✅ Thank you! '+(j.sorted?'The AI sorted '+j.sorted+' questions from your file. ':'')+'The admin will check your request before adding it.';
+ }catch(e){note.className='note err';note.textContent=errMsg(e)}};
+/* Admin */
+function editor(d0,check){
+ const st={q:clampQ(d0.q)},d=el('div','set');d.style.setProperty('--c',COL[st.q-1]);
+ const h=el('div','pv');let cb=null;if(check){cb=el('input');cb.type='checkbox';cb.checked=true;h.append(cb)}
+ h.append(el('span','','Question no.'),qSelect(st.q,v=>{st.q=v;d.style.setProperty('--c',COL[v-1])}));d.append(h);
+ const ta=el('textarea','inp');ta.rows=Math.max(4,(d0.lines||[]).length+1);ta.value=(d0.lines||[]).join('\n');ta.placeholder='Question (one part per line)';
+ const an=el('textarea','inp');an.rows=2;an.value=d0.answer||'';an.placeholder='Answer (optional)';d.append(ta,an);
+ return {el:d,get:()=>({on:!cb||cb.checked,q:st.q,lines:splitLines(ta.value),answer:an.value.trim()})}}
 const EX_PROMPT='This is a document of exam questions for Nepal SEE Grade 10 Compulsory Mathematics. Extract EVERY question in it. Copy the text EXACTLY as written: do not rephrase, shorten, translate or correct anything, and keep marks such as [2]. For each question return {"q": number 1-16, "lines": [...], "answer": "..."}. Choose q by topic: '+TOP.map((t,i)=>(i+1)+'='+t).join('; ')+'. "lines" is an array of strings: first the statement, then each sub-part (a), (b), (c)… on its own line. Write tables as rows with " | " between cells. If a figure is needed write "[figure not included]". "answer" is the answer text if the document gives one, otherwise "". Return ONLY a JSON array.';
-function showPending(){
- const box=$('pend');box.textContent='';if(!pending.length)return;
- box.append(el('h3','',pending.length+' questions found – untick any you do not want, and fix the question number if needed'));
- pending.forEach(p=>{const d=el('div','set');d.style.setProperty('--c',COL[p.q-1]);
-  const h=el('div','pv');const cb=el('input');cb.type='checkbox';cb.checked=p.on;cb.onchange=()=>p.on=cb.checked;
-  const sel=el('select');for(let i=1;i<=16;i++){const o=el('option','',i+' · '+TOP[i-1]);o.value=i;if(i===p.q)o.selected=true;sel.append(o)}
-  sel.onchange=()=>{p.q=+sel.value;d.style.setProperty('--c',COL[p.q-1])};h.append(cb,el('span','','Question no.'),sel);d.append(h);
-  p.lines.forEach(l=>d.append(el('p','',l)));if(p.answer)d.append(el('div','ablock','Answer: '+p.answer));box.append(d)});
- const add=el('button','btn pri','➕ Add selected to Students’ Section');add.onclick=addPending;box.append(add)}
-async function addPending(){
- const note=$('upNote'),sets=pending.filter(p=>p.on).map(p=>({q:p.q,label:$('lab').value.trim()||'Uploaded',lines:p.lines,answer:p.answer}));
- if(!sets.length){note.className='note err';note.textContent='Nothing selected.';return}
- note.className='note pulse';note.textContent='Saving…';
- try{const r=await fetch(WORKER_URL+'/questions',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':ADMIN},body:JSON.stringify({action:'add',sets})});
-  const j=await r.json();if(!r.ok)throw {message:j.error||'Could not save'};
-  mergeExtra(j);pending=[];$('pend').textContent='';note.className='note';note.textContent='✅ Added! They now appear in the Students’ Section.';flt=0;show(1);go(sets[0].q)}
- catch(e){note.className='note err';note.textContent=errMsg(e)}}
+async function extractFrom(kind,data){
+ const body={extract:true,prompt:EX_PROMPT};if(kind==='pdf')body.file={data};else body.prompt+='\n\nDOCUMENT TEXT:\n'+data;
+ const arr=await callAI(body,ADMIN);
+ return (Array.isArray(arr)?arr:[]).filter(x=>x&&Array.isArray(x.lines)&&x.lines.length).map(x=>({q:clampQ(x.q),lines:x.lines.map(String),answer:String(x.answer||'')}))}
+const post=(path,obj)=>api(path,{method:'POST',body:JSON.stringify(obj)},ADMIN);
+$('lg').onclick=async()=>{
+ const note=$('lgNote');ADMIN=$('pw').value;note.className='note pulse';note.textContent='Checking…';
+ try{await post('/admin/check',{});$('login').classList.add('hide');$('adm').classList.remove('hide');loadReqs();render()}
+ catch(e){ADMIN='';note.className='note err';note.textContent=errMsg(e)}};
+$('rfr').onclick=()=>loadReqs();
+async function loadReqs(){
+ const box=$('reqs');box.textContent='Loading…';
+ try{const list=await api('/requests',{},ADMIN);box.textContent='';
+  if(!list.length)box.append(el('p','note','No pending requests 🎉'));
+  list.forEach(r=>box.append(reqCard(r)))}
+ catch(e){box.textContent='';box.append(el('p','note err',errMsg(e)))}}
+function reqCard(r){
+ const w=el('div','panel');w.style.border='1px solid var(--bd)';
+ w.append(el('div','note','From: '+(r.name||'Anonymous')+' · '+new Date(r.at).toLocaleString()+(r.fileName?' · 📎 '+r.fileName:'')));
+ let ed=null,drafts=(r.items||[]).map(x=>editor(x,true));const dbox=el('div');drafts.forEach(x=>dbox.append(x.el));if(drafts.length)w.append(el('div','note','🤖 The AI read the attached file and sorted '+drafts.length+' questions by topic. Untick any you do not want, fix a question number if needed, then approve.'),dbox);
+ if(r.lines&&r.lines.length){ed=editor(r,false);w.append(ed.el)}
+ const lab=el('input','inp');lab.placeholder='Set name shown on the cards';lab.value=r.label||('Request – '+(r.name||'Student'));w.append(lab);
+ if(r.fileKind){const rb=el('button','btn','📖 Read the attached file with AI');const n=el('p','note');
+  rb.onclick=async()=>{rb.disabled=true;n.className='note pulse';n.textContent='The AI is reading the file…';
+   try{const f=await api('/requests/file?id='+encodeURIComponent(r.id),{},ADMIN);const items=await extractFrom(f.kind,f.data);
+    drafts=items.map(x=>editor(x,true));dbox.textContent='';drafts.forEach(x=>dbox.append(x.el));n.className='note';n.textContent=items.length?items.length+' questions found. Untick any you do not want.':'No questions found in the file.'}
+   catch(e){n.className='note err';n.textContent=errMsg(e)}rb.disabled=false};
+  w.append(rb,n,dbox)}
+ const row=el('div','row');
+ const ok=el('button','btn pri','✅ Approve & add');
+ ok.onclick=async()=>{const sets=[];if(ed){const g=ed.get();if(g.lines.length)sets.push(g)}drafts.forEach(x=>{const g=x.get();if(g.on&&g.lines.length)sets.push(g)});
+  if(!sets.length){alert('Nothing to add.');return}
+  try{const j=await post('/requests/act',{id:r.id,action:'approve',sets:sets.map(s=>({q:s.q,label:lab.value.trim()||'Student request',lines:s.lines,answer:s.answer}))});mergeExtra(j.extra);w.remove()}catch(e){alert(errMsg(e))}};
+ const no=el('button','btn','❌ Reject');
+ no.onclick=async()=>{if(!confirm('Reject this request?'))return;try{await post('/requests/act',{id:r.id,action:'reject'});w.remove()}catch(e){alert(errMsg(e))}};
+ row.append(ok,no);w.append(row);return w}
+/* Admin: upload with AI */
+let pend=[];
 $('rd').onclick=async()=>{
- const f=$('file').files[0],note=$('upNote');ADMIN=$('pw').value;
- if(!ADMIN){note.className='note err';note.textContent='Enter the admin password.';return}
+ const f=$('file').files[0],note=$('upNote');
  if(!f){note.className='note err';note.textContent='Choose a PDF or DOCX file.';return}
  note.className='note pulse';note.textContent='📖 The AI is reading '+f.name+'… this can take a minute.';$('pend').textContent='';
- try{
-  const body={extract:true,prompt:EX_PROMPT},ext=f.name.toLowerCase().split('.').pop();
-  if(ext==='pdf'){if(f.size>12e6)throw {message:'This PDF is over 12 MB. Please use a smaller file.'};body.file={mime:'application/pdf',data:await b64(f)}}
-  else if(ext==='docx'){if(!window.mammoth)throw {message:'The DOCX reader did not load. Save the file as PDF and upload that.'};const r=await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()});body.prompt+='\n\nDOCUMENT TEXT:\n'+r.value}
-  else throw {message:'Please choose a PDF or DOCX file.'};
-  const arr=await callAI(body,ADMIN);
-  pending=(Array.isArray(arr)?arr:[]).filter(x=>x&&Array.isArray(x.lines)&&x.lines.length).map(x=>({q:Math.min(16,Math.max(1,parseInt(x.q)||1)),lines:x.lines.map(String),answer:String(x.answer||''),on:true}));
-  note.className='note';note.textContent=pending.length?'Check the questions below, then add them.':'No questions were found in this file.';showPending();render();
+ try{if(f.size>12e6)throw {message:'This file is over 12 MB. Please use a smaller file.'};
+  const r=await readFile(f),items=await extractFrom(r.kind,r.data);
+  pend=items.map(x=>editor(x,true));const box=$('pend');pend.forEach(x=>box.append(x.el));
+  if(items.length){const add=el('button','btn pri','➕ Add selected to Students’ Section');add.onclick=addPend;box.append(add)}
+  note.className='note';note.textContent=items.length?items.length+' questions found. Check them, then add.':'No questions were found in this file.';
  }catch(e){note.className='note err';note.textContent=errMsg(e)}};
+async function addPend(){
+ const note=$('upNote'),sets=pend.map(x=>x.get()).filter(g=>g.on&&g.lines.length).map(g=>({q:g.q,label:$('lab').value.trim()||'Uploaded',lines:g.lines,answer:g.answer}));
+ if(!sets.length){note.className='note err';note.textContent='Nothing selected.';return}
+ try{mergeExtra(await post('/questions',{action:'add',sets}));pend=[];$('pend').textContent='';note.className='note';note.textContent='✅ Added to the Students’ Section.';flt=0}
+ catch(e){note.className='note err';note.textContent=errMsg(e)}}
+/* Admin: add by hand */
+let man=null;function newMan(){man=editor({q:1,lines:[]},false);$('man').textContent='';$('man').append(man.el)}newMan();
+$('madd').onclick=async()=>{
+ const note=$('mNote'),g=man.get();if(!g.lines.length){note.className='note err';note.textContent='Type the question first.';return}
+ try{mergeExtra(await post('/questions',{action:'add',sets:[{q:g.q,label:$('mlab').value.trim()||'Added by admin',lines:g.lines,answer:g.answer}]}));newMan();note.className='note';note.textContent='✅ Added to the Students’ Section.'}
+ catch(e){note.className='note err';note.textContent=errMsg(e)}};
+/* Admin password */
+async function adminInit(){try{const j=await api('/admin/status');$('loginBox').classList.toggle('hide',!j.set);$('setupBox').classList.toggle('hide',!!j.set)}catch(e){$('lgNote').className='note err';$('lgNote').textContent=errMsg(e)}}
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('lg').click()});
+$('sp').onclick=async()=>{const n=$('lgNote'),a=$('np1').value;
+ if(a.length<6||a!==$('np2').value){n.className='note err';n.textContent='The two passwords must match and be at least 6 characters.';return}
+ try{await api('/admin/setup',{method:'POST',body:JSON.stringify({password:a})});$('pw').value=a;$('np1').value=$('np2').value='';$('lg').click()}
+ catch(e){n.className='note err';n.textContent=errMsg(e)}};
+$('cp').onclick=async()=>{const n=$('cpNote'),a=$('cp1').value;
+ if(a.length<6||a!==$('cp2').value){n.className='note err';n.textContent='The two passwords must match and be at least 6 characters.';return}
+ try{await post('/admin/password',{password:a});ADMIN=a;$('pw').value=a;$('cp1').value=$('cp2').value='';n.className='note';n.textContent='✅ Password changed. Use the new one next time you log in.'}
+ catch(e){n.className='note err';n.textContent=errMsg(e)}};
+$('lo').onclick=()=>{ADMIN='';$('pw').value='';$('adm').classList.add('hide');$('login').classList.remove('hide');$('lgNote').textContent='';render();adminInit()};
 const m=/^#q(\d+)$/.exec(location.hash);go(m?+m[1]:1);window.scrollTo(0,0);loadExtra();
+adminInit();
 </script></body></html>
