@@ -556,5 +556,13 @@ function renderManage(){
 document.querySelectorAll('#s1 .note').forEach(n=>{if(/Figures mentioned/.test(n.textContent))n.textContent=n.textContent.replace('Figures mentioned in some questions are not included.','Figures are shown with the questions where available; a few questions may refer to a figure that is not included.')});
 render();
 </script>
-<!-- ===== END ADD-ON ===== -->
+ <style>
+.abtn{float:right}.abtn .del{float:none;margin-left:10px}
+.qh{margin:20px 0 8px; ... }
+</style>
+<script>
+/* keep a pristine copy of the built-in questions so edits can replace them and be undone */
+const ORIG=Q.map(a=>a.map(s=>s.slice()));
+...
+render();
 </body></html>
