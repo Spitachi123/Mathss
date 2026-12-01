@@ -381,4 +381,107 @@ $('cp').onclick=async()=>{const n=$('cpNote'),a=$('cp1').value;
 $('lo').onclick=()=>{ADMIN='';$('pw').value='';$('adm').classList.add('hide');$('login').classList.remove('hide');$('lgNote').textContent='';render();adminInit()};
 const m=/^#q(\d+)$/.exec(location.hash);go(m?+m[1]:1);window.scrollTo(0,0);loadExtra();
 adminInit();
-</script></body></html>
+</script>
+ <style>
+.abtn{float:right}.abtn .del{float:none;margin-left:10px}
+.qh{margin:20px 0 8px;font-size:18px;scroll-margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qh b{background:var(--c);color:#fff;border-radius:999px;padding:1px 12px;font-size:14px}
+</style>
+<script>
+/* keep a pristine copy of the built-in questions so edits can replace them and be undone */
+const ORIG=Q.map(a=>a.map(s=>s.slice()));
+
+/* merge saved questions; an entry with "rep" replaces the built-in set with that number */
+function mergeExtra(list){
+ Q.forEach((a,i)=>{Q[i]=ORIG[i].map(s=>s.slice())});
+ (list||[]).forEach(e=>{
+  const arr=Q[e.q-1];if(!arr)return;
+  const s=[e.label,e.lines,e.answer];s.x=e.id;
+  if(e.rep!=null&&e.rep!==''){
+   const k=arr.findIndex(t=>!t.x&&String(t[0])===String(e.rep));
+   if(k>=0){s[0]=arr[k][0];s.o=true;arr[k]=s;return}
+  }
+  arr.push(s)});
+ render()}
+
+async function delExtra(id,restore){
+ if(!confirm(restore?'Restore the original question?':'Delete this question set?'))return;
+ try{mergeExtra(await post('/questions',{action:'remove',id}))}catch(e){alert(errMsg(e))}}
+
+async function saveSet(s,qi,lines,answer){
+ if(s.x)mergeExtra(await post('/questions',{action:'update',id:s.x,lines,answer}));
+ else mergeExtra(await post('/questions',{action:'add',sets:[{q:qi+1,label:'Edited',rep:String(s[0]),lines,answer}]}))}
+
+function editCard(d,s,qi){
+ d.textContent='';
+ d.append(el('span','tag','Editing · '+lab(s)));
+ const ta=el('textarea','inp');ta.rows=Math.min(20,Math.max(5,s[1].length+2));ta.value=s[1].map(txt).join('\n');
+ const an=el('textarea','inp');an.rows=2;an.value=s[2]||'';an.placeholder='Answer (optional)';
+ const note=el('p','note','One part per line. Keep marks like [2]. Text written as [Answer: …] at the end of a line shows when students press Show answers.');
+ const row=el('div','row');
+ const ok=el('button','btn pri','💾 Save changes'),no=el('button','btn','Cancel');
+ ok.onclick=async()=>{
+  const lines=splitLines(ta.value);
+  if(!lines.length){alert('The question cannot be empty.');return}
+  ok.disabled=true;ok.textContent='Saving…';
+  try{await saveSet(s,qi,lines,an.value.trim())}catch(e){alert(errMsg(e));ok.disabled=false;ok.textContent='💾 Save changes'}};
+ no.onclick=()=>render();
+ row.append(ok,no);d.append(ta,an,note,row)}
+
+/* one question card (with Edit / Delete buttons for the admin) */
+function card(s,qi){
+ const d=el('div','set');d.style.setProperty('--c',COL[qi]);
+ if(ADMIN){
+  const bx=el('span','abtn'),ed=el('button','del','✏️ Edit');ed.onclick=()=>editCard(d,s,qi);bx.append(ed);
+  if(s.x){const x=el('button','del',s.o?'↩ Restore original':'🗑 Delete');x.onclick=()=>delExtra(s.x,s.o);bx.append(x)}
+  d.append(bx)}
+ d.append(el('span','tag',lab(s)));
+ s[1].forEach(l=>d.append(line(l)));
+ if(s[2])d.append(el('div','ablock','Answer: '+s[2]));
+ return d}
+
+/* Students section: choosing "Set 1", "Set 2"… now shows that WHOLE set (Q1 to Q16) */
+function render(){
+ [...grid.children].forEach((b,i)=>b.classList.toggle('on',i+1===cur));
+ const ch=$('chips');ch.textContent='';
+ const mk=(label,v)=>{const c=el('button','chip'+(flt===v?' on':''),label);c.onclick=()=>{flt=v;render();$('out').scrollIntoView({block:'start'})};ch.append(c)};
+ mk('By question',0);allLabels().forEach(n=>mk('📄 '+n,n));
+ const o=$('out');o.textContent='';
+ document.querySelector('.nav').style.display=flt?'none':'';
+ if(flt){
+  $('ttl').textContent=flt+' · Full set (all questions)';
+  let any=false;
+  for(let i=0;i<16;i++){
+   const sets=Q[i].filter(s=>lab(s)===flt);if(!sets.length)continue;any=true;
+   const h=el('h3','qh');h.id='pq'+(i+1);h.style.setProperty('--c',COL[i]);
+   h.append(el('b','','Q'+(i+1)),document.createTextNode(TOP[i]));o.append(h);
+   sets.forEach(s=>o.append(card(s,i)))}
+  if(!any)o.append(el('p','note','Nothing found in '+flt+'.'));
+ }else{
+  $('ttl').textContent='Q'+cur+' · '+TOP[cur-1];
+  Q[cur-1].forEach(s=>o.append(card(s,cur-1)));
+  if(!o.children.length)o.append(el('p','note','No questions here yet.'));
+ }
+ if(ADMIN&&!$('adm').classList.contains('hide'))renderManage();
+}
+function go(n){
+ cur=Math.min(16,Math.max(1,n));try{history.replaceState(null,'','#q'+cur)}catch(e){}
+ render();
+ const t=flt&&$('pq'+cur);(t||$('grid')).scrollIntoView({block:'start'})}
+
+/* Admin section: "Edit questions" panel */
+let mq=1;
+const mg=el('div','panel');
+const mgBar=el('div','bar');mgBar.append(el('h2','','✏️ Edit questions'));
+mg.append(mgBar,el('p','note','Choose a question number, then press Edit on any set. Built-in questions can be edited too, and you can restore the original any time.'));
+const mgSel=el('div','pv');mgSel.append(el('span','','Question no.'),qSelect(1,v=>{mq=v;renderManage()}));
+const mgList=el('div');mg.append(mgSel,mgList);
+$('adm').insertBefore(mg,$('adm').children[2]||null);
+function renderManage(){
+ mgList.textContent='';
+ Q[mq-1].forEach(s=>mgList.append(card(s,mq-1)));
+ if(!mgList.children.length)mgList.append(el('p','note','No questions in this number yet.'))}
+
+render();
+</script>
+</body></html>
