@@ -814,6 +814,7 @@ run();
 })();
 </script>
  <!-- ===== ADD-ON 3: tables with several rows + "Import questions file" button in the Admin tab. Paste AFTER add-on 2, BEFORE </body> ===== -->
+<!-- ===== ADD-ON 3: tables with several rows + "Import questions file" button in the Admin tab ===== -->
 <script>
 (function(){
 /* show data tables that have 2 or 3 rows */
@@ -823,8 +824,6 @@ line=function(l){
   const w=el('div','tw'),t=el('table');
   l.rows.forEach(r=>{const tr=el('tr');r.forEach((x,i)=>tr.append(el(i?'td':'th','',x)));t.append(tr)});
   w.append(t);return w}
-
-where do i need to add these add on files too? to enter new questions to my code?
  return _l0(l)};
 
 /* Admin: import the questions file */
@@ -842,7 +841,9 @@ btn.onclick=async()=>{
   const j=JSON.parse(await f.text());
   const list=(j.entries||[]).slice().sort((a,b)=>a.set-b.set||a.q-b.q),base=Date.now(),u={};
   if(!list.length)throw new Error('No questions found in this file.');
-  list.forEach((e,i)=>{u['pb_'+e.key]={q:e.q,label:e.label,lines:e.lines,answer:e.answer||'',fig:e.fig||'',n:base+i}});
+  list.forEach((e,i)=>{
+   if(!e.key||!e.q||!Array.isArray(e.lines))throw new Error('Entry '+(i+1)+' is missing "key", "q" or "lines".');
+   u['pb_'+e.key]={q:e.q,label:e.label,lines:e.lines,answer:e.answer||'',fig:e.fig||'',n:base+i}});
   btn.disabled=true;note.className='note pulse';note.textContent='Saving '+list.length+' questions…';
   await db.ref('questions').update(u);
   note.className='note';note.textContent='✅ Done! '+list.length+' question sets were added. Open the Students’ Section to check them.';
@@ -850,6 +851,7 @@ btn.onclick=async()=>{
  btn.disabled=false};
 })();
 </script>
+<!-- ===== END ADD-ON 3 ===== -->
 <!-- ===== END ADD-ON 3 ===== -->
 <!-- ===== END ADD-ON 2 ===== -->
 <!-- ===== END ADD-ON 2 ===== -->
