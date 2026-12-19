@@ -1,0 +1,413 @@
+[
+ {
+  "id": "circle",
+  "name": "Circle",
+  "desc": "Important statements / theorems / axioms related to circle.",
+  "color": 11,
+  "items": [
+   {
+    "t": "Theorem 1",
+    "s": "The perpendicular line drawn from center of a circle to the chord, bisects the chord.",
+    "n": [
+     "Here, OD ⊥ AB ; So, AD = BD"
+    ],
+    "i": "c1"
+   },
+   {
+    "t": "Theorem 2",
+    "s": "The line joining the midpoint of a chord to the center of circle is perpendicular to the chord.",
+    "n": [
+     "Here, AD = DB ; So, OD ⊥ AB."
+    ],
+    "i": "c2"
+   },
+   {
+    "t": "Theorem 3",
+    "s": "Equal chords are equidistant from center of circle.",
+    "n": [
+     "Here, AB = CD . So, OP = OQ"
+    ],
+    "i": "c3"
+   },
+   {
+    "t": "Theorem 4",
+    "s": "If two chords are equidistant from center of circle, then these two chords are equal.",
+    "n": [
+     "Here, OP = OQ , So, AB = CD"
+    ],
+    "i": "c4"
+   },
+   {
+    "t": "Theorem 5",
+    "s": "Equal arcs subtend equal chords.",
+    "n": [
+     "Here, arc AB = arc CD . So, AB = CD"
+    ],
+    "i": "c5"
+   },
+   {
+    "t": "Theorem 6",
+    "s": "If two chords are equal then the corresponding arc are also equal.",
+    "n": [
+     "Here, AB = CD . So, arc AB = arc CD"
+    ],
+    "i": "c6"
+   },
+   {
+    "t": "Theorem 7",
+    "s": "Equal arcs or chords subtend equal angles at center of circle.",
+    "n": [
+     "Here, arc AB = arc CD , Hence, ∠AOB = ∠COD"
+    ],
+    "i": "c7"
+   },
+   {
+    "t": "Theorem 8",
+    "s": "If 2 central angle are equal, then the corresponding arcs are also equal.",
+    "n": [
+     "Here, ∠AOB = ∠COD , So, arc AB = arc CD"
+    ],
+    "i": "c8"
+   },
+   {
+    "t": "Theorem 9",
+    "s": "Equal arcs or chords subtend equal angles at circumference of the circle.",
+    "n": [
+     "If arc AB = arc CD , then ∠AQB = ∠CPD"
+    ],
+    "i": "c9"
+   },
+   {
+    "t": "Theorem 10",
+    "s": "If two inscribed angles are equal the corresponding arc subtending the angles are also equal.",
+    "n": [
+     "If ∠APB = ∠CQD , then arc AB = arc CD"
+    ],
+    "i": "c10"
+   },
+   {
+    "t": "Theorem 11",
+    "s": "Central angle is equivalent to corresponding arc or central angle is equal to degree measure of the arc on which it stands.",
+    "n": [
+     "∠AOB ≡ arc AB  or  ∠AOB ≗ arc AB"
+    ],
+    "i": "c11"
+   },
+   {
+    "t": "Theorem 12",
+    "s": "Inscribed angle is equal to half of the degree measure of arc in which it stands.",
+    "n": [
+     "∠ABC ≡ ½ arc AC  or  ∠ABC ≗ ½ arc AC"
+    ],
+    "i": "c12"
+   },
+   {
+    "t": "Theorem 13",
+    "s": "Chords between equal arcs are parallel.",
+    "n": [
+     "If arc AB = arc CD ⇒ AC ∥ BD"
+    ],
+    "i": "c13"
+   },
+   {
+    "t": "Theorem 14",
+    "s": "The arcs between the parallel lines are equal.",
+    "n": [
+     "If AC ∥ BD ; then arc AB = arc CD"
+    ],
+    "i": "c14"
+   },
+   {
+    "t": "Theorem 15",
+    "s": "Central angle is double of inscribed angle subtended by same arc, chord or segment of circle.",
+    "n": [
+     "∠AOC = 2 ∠ABC"
+    ],
+    "i": "c15"
+   },
+   {
+    "t": "Theorem 16",
+    "s": "Inscribed angles subtended by same arc, chord or segment are equal.",
+    "n": [
+     "∠APB = ∠AQB"
+    ],
+    "i": "c16"
+   },
+   {
+    "t": "Theorem 17",
+    "s": "Inscribed angle subtended by semicircle of diameter is 90°.",
+    "n": [
+     "Here, AC is diameter, ∠ABC = 90°"
+    ],
+    "i": "c17"
+   },
+   {
+    "t": "Theorem 18",
+    "s": "Opposite angles of cyclic quadrilateral are supplementary.",
+    "n": [
+     "Here, ∠A + ∠C = 180°",
+     "∠B + ∠D = 180°"
+    ],
+    "i": "c18"
+   },
+   {
+    "t": "Theorem 19",
+    "s": "When a side of cyclic quadrilateral is produced, the exterior angle so formed is equal to non-adjacent opposite interior angle.",
+    "n": [
+     "Here, ∠ABC = ∠ADE"
+    ],
+    "i": "c19"
+   },
+   {
+    "t": "Theorem 20",
+    "s": "Radius is perpendicular to tangent at the point of contact.",
+    "n": [
+     "OC ⊥ AB"
+    ],
+    "i": "c20"
+   },
+   {
+    "t": "Theorem 21",
+    "s": "Two tangents can be drawn from an external point to the circle and these 2 tangents are equal at the point of contact.",
+    "n": [
+     "Here, AB = AC"
+    ],
+    "i": "c21"
+   },
+   {
+    "t": "Theorem 22",
+    "s": "If two angles standing on same line segment are equal then these four points are concyclic.",
+    "n": [
+     "If ∠A = ∠D , then A, B, C, D are concyclic."
+    ],
+    "i": "c22"
+   },
+   {
+    "t": "Theorem 23",
+    "s": "If opposite angles of quadrilateral sum up to 180° then the four points are concyclic and the quadrilateral will be cyclic.",
+    "n": [
+     "If ∠A + ∠C = 180° , then A, B, C, D are concyclic."
+    ],
+    "i": "c23"
+   },
+   {
+    "t": "Theorem 24",
+    "s": "If exterior angle of quadrilateral is equal to opposite interior angle then the quadrilateral is cyclic quadrilateral.",
+    "n": [
+     "Here, ∠BAD = ∠DCE , So A, B, C, D are concyclic"
+    ],
+    "i": "c24"
+   }
+  ]
+ },
+ {
+  "id": "facts",
+  "name": "Facts, Theorems & Axioms",
+  "desc": "Some important facts, theorems and axioms that we use when proving:",
+  "color": 10,
+  "items": [
+   {
+    "t": "Fact 1",
+    "s": "Diagonals of parallelogram bisect it into two equal halves.",
+    "n": [
+     "△ABC = △ACD = ½ · parm. ABCD"
+    ],
+    "i": "f1"
+   },
+   {
+    "t": "Fact 2",
+    "s": "Parallelogram standing on the same base and between the same parallel lines are equal in area.",
+    "n": [
+     "parm. ABCD = parm. ABEF"
+    ],
+    "i": "f2"
+   },
+   {
+    "t": "Fact 3",
+    "s": "Triangle is half of the parallelogram standing on same base and between the same parallel lines.",
+    "n": [
+     "△ABE = ½ · parm. ABCD"
+    ],
+    "i": "f3"
+   },
+   {
+    "t": "Fact 4",
+    "s": "Triangles standing on the same base and between the same parallel lines are equal.",
+    "n": [
+     "△ABC = △DBC"
+    ],
+    "i": "f4"
+   },
+   {
+    "t": "Fact 5",
+    "s": "Parallelograms standing on equal bases and between the same parallel lines are equal in area.",
+    "n": [
+     "parm. ABCD = parm. DCQP"
+    ],
+    "i": "f5"
+   },
+   {
+    "t": "Fact 6",
+    "s": "Area of triangle is half of area of parallelogram standing on equal bases and between same parallel lines.",
+    "n": [
+     "△BQR = ½ · parm. ABCD"
+    ],
+    "i": ""
+   },
+   {
+    "t": "Fact 7",
+    "s": "Triangles standing on equal bases and between same parallel lines are equal in area.",
+    "n": [
+     "△ABC = △DCE"
+    ],
+    "i": "f7"
+   },
+   {
+    "t": "Fact 8",
+    "s": "Median bisects the triangle into two equal halves.",
+    "n": [
+     "△ABD = △ADC = ½ △ABC"
+    ],
+    "i": "f8"
+   },
+   {
+    "t": "Fact 9",
+    "s": "If two equal triangles are standing on same base and between the same lines then these 2 lines are parallel.",
+    "n": [
+     "If △DBC = △ABC , AD and BC are parallel"
+    ],
+    "i": "f9"
+   },
+   {
+    "t": "Fact 10",
+    "s": "If two parallelograms are equal in area and they are standing on same base and between same lines then these two lines are parallel.",
+    "n": [
+     "If parm. ABCD = parm. ABEF , then DE ∥ AB"
+    ],
+    "i": "f10"
+   },
+   {
+    "t": "Fact 11",
+    "s": "In a right-angled triangle, the midpoint of hypotenuse is equidistant from every vertices.",
+    "n": [
+     "AD = DC = BD"
+    ],
+    "i": "f11"
+   },
+   {
+    "t": "Fact 12",
+    "s": "The line passing through the midpoints of 2 sides of a triangle is parallel to third side.",
+    "n": [
+     "Here, AD = DB , AE = EC ; So, DE ∥ BC"
+    ],
+    "i": "f12"
+   },
+   {
+    "t": "Fact 13",
+    "s": "The triangles standing on equal base and having equal heights are equal.",
+    "n": [
+     "If BC = DE, then △ABC = △ADE"
+    ],
+    "i": "f13"
+   }
+  ]
+ },
+ {
+  "id": "area",
+  "name": "Area of Triangles & Quadrilaterals",
+  "desc": "Plane figures, area formulas, and perimeter formulas.",
+  "color": 12,
+  "items": [
+   {
+    "t": "1. Triangle",
+    "s": "",
+    "n": [
+     "Area: 1/2 × b × h",
+     "Perimeter: a + b + c"
+    ],
+    "i": "a1"
+   },
+   {
+    "t": "2. Equilateral Triangle",
+    "s": "",
+    "n": [
+     "Area: √3/4 × a²",
+     "Perimeter: 3a"
+    ],
+    "i": "a2"
+   },
+   {
+    "t": "3. Isosceles Triangle",
+    "s": "",
+    "n": [
+     "Area: b/4 × √(4a² − b²)",
+     "Perimeter: 2a + b"
+    ],
+    "i": "a3"
+   },
+   {
+    "t": "4. Scalene Triangle",
+    "s": "",
+    "n": [
+     "Area: √(s(s − a)(s − b)(s − c)) where s = (a + b + c)/2",
+     "Perimeter: a + b + c"
+    ],
+    "i": "a4"
+   },
+   {
+    "t": "5. Parallelogram",
+    "s": "",
+    "n": [
+     "Area: b × a (base × altitude)",
+     "Perimeter: 2(a + b)"
+    ],
+    "i": "a5"
+   },
+   {
+    "t": "6. Rectangle",
+    "s": "",
+    "n": [
+     "Area: length × breadth",
+     "Perimeter: 2(l + b)"
+    ],
+    "i": "a6"
+   },
+   {
+    "t": "7. Square",
+    "s": "",
+    "n": [
+     "Area: a²  or  1/2 × d²",
+     "Perimeter: 4a"
+    ],
+    "i": "a7"
+   },
+   {
+    "t": "8. Rhombus",
+    "s": "",
+    "n": [
+     "Area: 1/2 × d₁ × d₂ where d₁ & d₂ are diagonals",
+     "Perimeter: 4a where a is equal sides"
+    ],
+    "i": "a8"
+   },
+   {
+    "t": "9. Trapezium",
+    "s": "",
+    "n": [
+     "Area: 1/2 × h(a + b)",
+     "Perimeter: Sum of all sides"
+    ],
+    "i": "a9"
+   },
+   {
+    "t": "10. Quadrilateral",
+    "s": "",
+    "n": [
+     "Area: 1/2 × d(p₁ + p₂) where d is diagonal, p₁ and p₂ are perpendicular drawn from opposite vertices to diagonal.",
+     "Perimeter: Sum of all sides."
+    ],
+    "i": "a10"
+   }
+  ]
+ }
+]
